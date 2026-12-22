@@ -11,6 +11,7 @@ import pandas as pd
 
 # NEW: Import CORSMiddleware
 from fastapi.middleware.cors import CORSMiddleware
+from prometheus_fastapi_instrumentator import Instrumentator
 
 # Initialize the FastAPI app and logger
 app = FastAPI(
@@ -41,6 +42,9 @@ app.add_middleware(
     allow_headers=["*"],            # Allow all headers
 )
 # --- End CORS Configuration ---
+
+# Publish request counts and latency at /metrics for Prometheus
+Instrumentator().instrument(app).expose(app)
 
 
 # Define base directories
@@ -113,19 +117,3 @@ async def predict_gesture(data: GesturePredictRequest):
     except Exception as e:
         logger.error(f"Error during prediction: {e}")
         raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

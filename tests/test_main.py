@@ -134,3 +134,12 @@ def test_predict_missing_data():
     assert "detail" in response.json()
     # Pydantic v2 error message for missing fields often contains "Field required"
     assert "Field required" in str(response.json()["detail"])
+
+
+def test_metrics():
+    """Prometheus reads request counts and latency from /metrics."""
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
+    assert "http_request_duration_seconds" in response.text

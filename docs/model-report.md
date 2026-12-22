@@ -34,13 +34,13 @@ The models were evaluated based on their accuracy, precision, recall, and F1-sco
 | **Model**              | **Accuracy** | **Precision** | **Recall** | **F1-Score** |
 |-------------------------|--------------|---------------|------------|--------------|
 | SVM                    | **0.97**     | **0.97**      | **0.97**   | **0.97**     |
-| Logistic Regression     | 0.89         | 0.89          | 0.89       | 0.89         |
+| XGBoost                 | 0.89         | 0.89          | 0.89       | 0.89         |
 | Random Forest           | 0.85         | 0.85          | 0.85       | 0.85         |
-| XGBoost                 | 0.72         | 0.72          | 0.72       | 0.72         |
-| Decision Tree           | 0.65         | 0.66          | 0.63       | 0.63         |
+| Decision Tree           | 0.72         | 0.72          | 0.72       | 0.72         |
+| Logistic Regression     | 0.66         | 0.66          | 0.66       | 0.64         |
 
 ### Performance Comparison Chart
-![Model Performance Comparison](results/model_comparison.png)
+![Model Performance Comparison](../Results/model_comparison.png)
 
 ---
 

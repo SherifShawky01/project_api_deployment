@@ -20,7 +20,7 @@ sample_input_df = X.iloc[[sample_index]] # Get the features for a specific row a
 true_label_original = y.iloc[sample_index] # Get the string label directly
 
 # Define the path to the saved model
-model_name = "Random Forest"  # Make sure this matches a model you've trained and saved
+model_name = "SVM"  # Make sure this matches a model you've trained and saved
 models_dir = "models"
 pipeline_load_path = os.path.join(models_dir, f"{model_name}_pipeline.pkl")
 

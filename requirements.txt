@@ -7,3 +7,4 @@ matplotlib
 pytest>=7.4
 xgboost==2.0.3
 joblib==1.4.2
+prometheus-fastapi-instrumentator
